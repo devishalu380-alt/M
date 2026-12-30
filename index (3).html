@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration Form</title>
+<style>
+:root{--bg:#f0ebf8;--card:#fff;--text:#202124;--line:#dadce0;--accent:#673ab7;--err:#d93025;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1a22;--card:#292730;--text:#ebe9f0;--line:#4a4754;--accent:#b39ddb;--err:#f28b82;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif}
+main{max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:12px}
+.head{border-top:10px solid var(--accent)}
+h1{margin:0 0 8px;font-weight:400}
+label,legend{display:block;margin-bottom:14px;padding:0}
+fieldset{border:1px solid var(--line)}
+fieldset.card{min-width:0}
+legend{float:left;width:100%}
+legend+*{clear:both}
+input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;padding:8px 0}
+input:focus,textarea:focus,select:focus{outline:0;border-bottom:2px solid var(--accent)}
+.opt{display:flex;gap:10px;margin:10px 0}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:0}
+input[type=radio]:focus-visible,input[type=checkbox]:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.req{color:var(--err)}
+.row{display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;border:0;border-radius:4px;padding:10px 24px;cursor:pointer;background:var(--accent);color:var(--card)}
+button[type=reset]{background:none;color:var(--accent)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<form id="form">
+  <div class="card head">
+    <h1>Registration Form</h1>
+    <p>Apni details bhariye.</p>
+    <span class="req">* Zaroori sawal</span>
+  </div>
+  <div class="card">
+    <label for="name">Poora naam <span class="req">*</span></label>
+    <input id="name" name="name" placeholder="Your answer" required>
+  </div>
+  <div class="card">
+    <label for="email">Email <span class="req">*</span></label>
+    <input id="email" name="email" type="email" placeholder="Your answer" required>
+  </div>
+  <div class="card">
+    <label for="phone">Mobile number</label>
+    <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" title="10 digit number likhiye" placeholder="Your answer">
+  </div>
+  <fieldset class="card">
+    <legend>Gender <span class="req">*</span></legend>
+    <label class="opt"><input type="radio" name="gender" value="Male" required> Male</label>
+    <label class="opt"><input type="radio" name="gender" value="Female"> Female</label>
+    <label class="opt"><input type="radio" name="gender" value="Other"> Other</label>
+  </fieldset>
+  <fieldset class="card">
+    <legend>Aapki interests</legend>
+    <label class="opt"><input type="checkbox" name="interest" value="Coding"> Coding</label>
+    <label class="opt"><input type="checkbox" name="interest" value="Design"> Design</label>
+    <label class="opt"><input type="checkbox" name="interest" value="Marketing"> Marketing</label>
+  </fieldset>
+  <div class="card">
+    <label for="city">City</label>
+    <select id="city" name="city">
+      <option value="">Choose</option>
+      <option>Delhi</option><option>Mumbai</option><option>Lucknow</option><option>Patna</option><option>Other</option>
+    </select>
+  </div>
+  <div class="card">
+    <label for="msg">Feedback</label>
+    <textarea id="msg" name="message" rows="3" placeholder="Your answer"></textarea>
+  </div>
+  <div class="row">
+    <button type="submit">Submit</button>
+    <button type="reset">Clear form</button>
+  </div>
+</form>
+<div class="card head" id="done" hidden>
+  <h1>Form bhar gaya</h1>
+  <p>Yeh demo hai, isliye jawab abhi kahin save nahi hua.</p>
+  <button type="button" onclick="location.reload()">Dobara bharein</button>
+</div>
+</main>
+<script>
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  this.hidden = true;
+  document.getElementById('done').hidden = false;
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
